@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sopro: cursos de decoração com balões</title>
+  <meta name="description" content="Cursos de decoração com balões em quatro trilhas: dos primeiros nós às estruturas de grande porte.">
+  <meta name="theme-color" content="#1f0812">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#trilhas">Pular para as trilhas</a>
+
+  <!-- 1. Navbar -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#inicio" aria-label="Sopro, página inicial">Sopr<span>o</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#inicio" aria-current="true">Início</a>
+      <a href="#trilhas">Trilhas</a>
+      <a href="#meus-cursos">Meus Cursos</a>
+    </nav>
+    <form class="search" id="search" role="search">
+      <input id="search-input" type="search" placeholder="Curso, técnica ou material" aria-label="Buscar cursos" autocomplete="off">
+      <button class="icon-btn" id="search-btn" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      </button>
+    </form>
+  </header>
+
+  <main>
+    <div id="home">
+      <!-- 2. Hero banner -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <img class="hero-img" src="assets/images/hero-guirlanda-organica.jpg" width="1920" height="1080" fetchpriority="high"
+             alt="Painel redondo rosa com guirlanda orgânica de balões em tons de vinho, rosa, pérola e dourado">
+        <div class="hero-text">
+          <h1 id="hero-title">Guirlandas Orgânicas</h1>
+          <p class="hero-meta" id="hero-meta"></p>
+          <p class="hero-synopsis">Misture tamanhos, cores e texturas até a guirlanda parecer que cresceu sozinha. Você monta, do primeiro cluster ao acabamento, uma composição assimétrica para painel redondo.</p>
+          <div class="actions">
+            <button class="btn btn-main" id="hero-play" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Assistir Aula 1
+            </button>
+            <button class="btn btn-soft" id="hero-info" type="button">Mais Informações</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Carrosséis: preenchidos pelo script.js a partir da lista TRILHAS -->
+      <div class="rows" id="trilhas">
+        <noscript><p class="empty">Ative o JavaScript do navegador para ver os cursos.</p></noscript>
+      </div>
+
+      <section class="row" id="meus-cursos" aria-labelledby="mine-title"></section>
+    </div>
+
+    <!-- Resultados da busca -->
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" aria-live="polite"></h2>
+      <ul class="grid" id="results-grid"></ul>
+      <p class="empty" id="results-empty" hidden>Tente outro termo, como “orgânica”, “hélio” ou “bomba manual”.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#inicio" aria-label="Sopro, voltar ao início">Sopr<span>o</span></a>
+    <p>Projeto demonstrativo: a reprodução das aulas é simulada e o seu progresso fica salvo só neste navegador.</p>
+  </footer>
+
+  <!-- 4. Modal do curso -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="player" id="player">
+      <img id="modal-img" src="data:," alt="" width="1280" height="720">
+      <button class="icon-btn modal-close" id="modal-close" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button class="big-play" id="big-play" type="button" aria-label="Assistir aula">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+      </button>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <div class="controls" id="controls">
+        <button class="icon-btn" id="toggle" type="button" aria-label="Pausar">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição da aula">
+        <span class="time" id="time"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-title" tabindex="-1"></h2>
+      <p class="modal-track" id="modal-track"></p>
+      <dl class="facts">
+        <div><dt>Nível</dt><dd id="modal-level"></dd></div>
+        <div><dt>Duração</dt><dd id="modal-duration"></dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn btn-main" id="modal-play" type="button"></button>
+        <button class="btn btn-soft" id="modal-save" type="button" aria-pressed="false"></button>
+      </div>
+      <p class="modal-synopsis" id="modal-synopsis"></p>
+      <div class="modal-cols">
+        <section><h3>Nesta aula</h3><ol id="modal-topics"></ol></section>
+        <section><h3>Materiais necessários</h3><ul id="modal-materials"></ul></section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
