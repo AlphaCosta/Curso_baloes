@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sopro: cursos de decoração com balões</title>
-  <meta name="description" content="Cursos de decoração com balões em quatro trilhas: dos primeiros nós às estruturas de grande porte.">
+  <title>BalãoFlix: maratone a arte dos balões</title>
+  <meta name="description" content="Maratone a arte dos balões, do básico às esculturas avançadas. Aulas em vídeo organizadas em trilhas.">
   <meta name="theme-color" content="#1f0812">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
@@ -17,14 +18,14 @@
 
   <!-- 1. Navbar -->
   <header class="nav" id="nav">
-    <a class="logo" href="#inicio" aria-label="Sopro, página inicial">Sopr<span>o</span></a>
+    <a class="logo" href="#inicio" aria-label="BalãoFlix, página inicial">Balã<span>o</span>Flix</a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#inicio" aria-current="true">Início</a>
       <a href="#trilhas">Trilhas</a>
       <a href="#meus-cursos">Meus Cursos</a>
     </nav>
     <form class="search" id="search" role="search">
-      <input id="search-input" type="search" placeholder="Curso, técnica ou material" aria-label="Buscar cursos" autocomplete="off">
+      <input id="search-input" type="search" placeholder="Aula, canal ou material" aria-label="Buscar cursos" autocomplete="off">
       <button class="icon-btn" id="search-btn" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search-input">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       </button>
@@ -38,19 +39,19 @@
         <img class="hero-img" src="assets/images/hero-guirlanda-organica.jpg" width="1920" height="1080" fetchpriority="high"
              alt="Painel redondo rosa com guirlanda orgânica de balões em tons de vinho, rosa, pérola e dourado">
         <div class="hero-text">
-          <h1 id="hero-title">Guirlandas Orgânicas</h1>
+          <h1 id="hero-title">Arco Orgânico Volumoso</h1>
           <p class="hero-meta" id="hero-meta"></p>
-          <p class="hero-synopsis">Misture tamanhos, cores e texturas até a guirlanda parecer que cresceu sozinha. Você monta, do primeiro cluster ao acabamento, uma composição assimétrica para painel redondo.</p>
+          <p class="hero-slogan">Maratone a arte dos balões, do básico às esculturas avançadas</p>
           <div class="actions">
             <button class="btn btn-main" id="hero-play" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Assistir Aula 1
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Assistir Aula
             </button>
             <button class="btn btn-soft" id="hero-info" type="button">Mais Informações</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. Carrosséis: preenchidos pelo script.js a partir da lista TRILHAS -->
+      <!-- 3. Carrosséis: preenchidos pelo script.js com o conteúdo de dados.js -->
       <div class="rows" id="trilhas">
         <noscript><p class="empty">Ative o JavaScript do navegador para ver os cursos.</p></noscript>
       </div>
@@ -62,13 +63,13 @@
     <section class="results" id="results" aria-labelledby="results-title" hidden>
       <h2 id="results-title" aria-live="polite"></h2>
       <ul class="grid" id="results-grid"></ul>
-      <p class="empty" id="results-empty" hidden>Tente outro termo, como “orgânica”, “hélio” ou “bomba manual”.</p>
+      <p class="empty" id="results-empty" hidden>Tente outro termo, como “orgânico”, “encapsulado” ou “bomba manual”.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="logo" href="#inicio" aria-label="Sopro, voltar ao início">Sopr<span>o</span></a>
-    <p>Projeto demonstrativo: a reprodução das aulas é simulada e o seu progresso fica salvo só neste navegador.</p>
+    <a class="logo" href="#inicio" aria-label="BalãoFlix, voltar ao início">Balã<span>o</span>Flix</a>
+    <p>As aulas são reproduzidas pelo player oficial do YouTube. Os créditos de cada vídeo pertencem aos seus criadores, identificados em cada aula.</p>
   </footer>
 
   <!-- 4. Modal do curso -->
@@ -81,15 +82,8 @@
       <button class="big-play" id="big-play" type="button" aria-label="Assistir aula">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
       </button>
-      <p class="caption" id="caption" aria-live="polite"></p>
-      <div class="controls" id="controls">
-        <button class="icon-btn" id="toggle" type="button" aria-label="Pausar">
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        </button>
-        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição da aula">
-        <span class="time" id="time"></span>
-      </div>
+      <!-- o script.js cria o <iframe> do YouTube aqui -->
+      <div class="frame" id="frame"></div>
     </div>
     <div class="modal-body">
       <h2 id="modal-title" tabindex="-1"></h2>
@@ -97,19 +91,23 @@
       <dl class="facts">
         <div><dt>Nível</dt><dd id="modal-level"></dd></div>
         <div><dt>Duração</dt><dd id="modal-duration"></dd></div>
+        <div><dt>Créditos do canal</dt><dd id="modal-channel"></dd></div>
       </dl>
       <div class="actions">
-        <button class="btn btn-main" id="modal-play" type="button"></button>
-        <button class="btn btn-soft" id="modal-save" type="button" aria-pressed="false"></button>
+        <button class="btn btn-main" id="modal-play" type="button">Assistir Aula</button>
+        <button class="btn btn-soft" id="modal-save" type="button"></button>
+        <a class="ext" id="modal-youtube" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube (nova aba)">Abrir no YouTube<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 6H6v12h12v-5"/></svg></a>
       </div>
       <p class="modal-synopsis" id="modal-synopsis"></p>
-      <div class="modal-cols">
-        <section><h3>Nesta aula</h3><ol id="modal-topics"></ol></section>
-        <section><h3>Materiais necessários</h3><ul id="modal-materials"></ul></section>
-      </div>
+      <section class="materials">
+        <h3>Materiais necessários</h3>
+        <ul id="modal-materials"></ul>
+        <p class="affiliate" id="modal-affiliate" hidden>“Ver material” leva a links de afiliado: podemos receber comissão pela compra, sem custo extra para você.</p>
+      </section>
     </div>
   </dialog>
 
+  <script src="dados.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

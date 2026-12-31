@@ -6,8 +6,8 @@
   --line: #5a2a3d;
   --text: #fff1ec;
   --muted: #d9b3b6;
-  --accent: #ff4d74;      /* rosa balão: progresso, foco e seleção */
-  --tone: var(--accent);  /* cor de cada trilha, definida no script.js */
+  --accent: #ff4d74;      /* rosa balão: logo, seleção e destaque */
+  --tone: var(--accent);  /* cor de cada trilha, definida no dados.js */
   --display: "Unbounded", "Arial Rounded MT Bold", system-ui, sans-serif;
   --body: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(1rem, 4vw, 3.75rem);
@@ -72,7 +72,7 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
 .hero-text { position: relative; z-index: 1; width: min(100%, 40rem); }
 .hero h1 { font: 700 clamp(2rem, 4.7vw, 4.25rem)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; margin-top: 1.1rem; font-weight: 600; }
-.hero-synopsis { max-width: 33rem; margin-block: .75rem 1.6rem; font-size: 1.0625rem; text-wrap: pretty; }
+.hero-slogan { max-width: 30rem; margin-block: .85rem 1.6rem; font-size: clamp(1.125rem, 1.7vw, 1.4rem); font-weight: 500; line-height: 1.4; text-wrap: balance; }
 
 /* Medidor de nível: o balão enche conforme a trilha avança */
 .level { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
@@ -105,10 +105,8 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
 .card { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--surface); overflow: hidden; transition: transform .45s var(--inflate), border-radius .3s; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb i { position: absolute; inset: auto 0 0; height: 5px; background: rgb(0 0 0 / .55); }
-.thumb i::after { content: ""; display: block; width: var(--done); height: 100%; background: var(--accent); }
 .card-title { display: block; margin-top: .7rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.card-time { display: block; margin-top: .15rem; color: var(--muted); font-size: .9375rem; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-top: .15rem; color: var(--muted); font-size: .9375rem; }
 /* Passar o mouse "infla" a capa */
 @media (hover: hover) { .card:hover .thumb { transform: scale(1.045); border-radius: 28px; } }
 .card:focus-visible { outline: 0; }
@@ -132,12 +130,9 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
 @keyframes inflate { from { opacity: 0; transform: scale(.86); } }
 
 .player { position: relative; aspect-ratio: 16 / 9; width: 100%; max-height: 48dvh; background: #000; overflow: hidden; }
-.player img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: pan 24s ease-in-out infinite alternate paused; }
-.player.playing img { animation-play-state: running; }
-@keyframes pan { to { transform: scale(1.16) translate(-2%, 1.5%); } }
+.player img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface), rgb(50 17 31 / 0) 32%); pointer-events: none; }
-.player.started::after { background: linear-gradient(to top, rgb(0 0 0 / .85), rgb(0 0 0 / .5) 30%, rgb(0 0 0 / 0) 60%); }
-.player > button, .controls, .caption { z-index: 1; }
+.player > button { z-index: 1; }
 
 .modal-close { position: absolute; top: .9rem; right: .9rem; background: rgb(31 8 18 / .8); }
 .modal-close:hover { background: var(--ground); }
@@ -145,15 +140,13 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
 .big-play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--ground); transition: transform .4s var(--inflate); }
 .big-play:hover { transform: scale(1.14); }
 .big-play svg { width: 2.4rem; height: 2.4rem; }
-.started .big-play { display: none; }
-
-.caption { position: absolute; inset: auto 1rem 4.25rem; text-align: center; font-weight: 600; font-size: clamp(.95rem, 2vw, 1.2rem); text-shadow: 0 1px 4px #000; }
-.controls { position: absolute; inset: auto .75rem .5rem; display: none; align-items: center; gap: .6rem; }
-.started .controls { display: flex; }
-.i-pause, .playing .i-play { display: none; }
-.playing .i-pause { display: block; }
-.controls input { flex: 1; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.time { font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Com o vídeo aberto, o botão fechar fica numa barra acima do player, sem cobrir os controles do YouTube */
+.frame { display: none; }
+.playing .frame { display: block; aspect-ratio: 16 / 9; }
+.frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player.playing { aspect-ratio: auto; max-height: none; padding-top: 56px; background: var(--ground); }
+.player.playing::after, .playing > img, .playing .big-play, .modal:has(.playing) #modal-play { display: none; }
+.playing .modal-close { top: 6px; right: 6px; }
 
 .modal-body { padding: clamp(1.1rem, 3.5vw, 2.25rem); }
 .modal-body h2 { font: 700 clamp(1.3rem, 3.2vw, 2rem)/1.15 var(--display); letter-spacing: -.03em; text-wrap: balance; }
@@ -163,13 +156,26 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
 .facts dt { color: var(--muted); font-size: .9375rem; }
 .facts dd { display: flex; align-items: center; min-height: 1.9rem; font-size: 1.125rem; font-weight: 700; }
 .modal-synopsis { max-width: 65ch; margin-block: 1.5rem; font-size: 1.0625rem; }
-.modal-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; }
-.modal-cols h3 { margin-bottom: .6rem; font-size: 1.0625rem; }
-.modal-cols li { position: relative; padding: .4rem 0 .4rem 1.75rem; }
-#modal-topics { counter-reset: t; }
-#modal-topics li { counter-increment: t; }
-#modal-topics li::before { content: counter(t); position: absolute; left: 0; color: var(--tone); font-weight: 700; }
-#modal-materials li::before { content: ""; position: absolute; left: .1rem; top: .85rem; width: .7rem; height: .8rem; border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%; background: var(--tone); }
+.materials h3 { margin-bottom: .6rem; font-size: 1.0625rem; }
+.materials ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; }
+.materials li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: .3rem 0 .3rem 1.75rem; }
+.materials li::before { content: ""; position: absolute; left: .1rem; top: calc(50% - .4rem); width: .7rem; height: .8rem; border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%; background: var(--tone); }
+.buy { flex: none; color: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--tone); border-radius: 99px; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.buy:hover { background: var(--tone); color: var(--ground); }
+.affiliate { margin-top: .75rem; color: var(--muted); font-size: .875rem; }
+.ext { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; padding-inline: .5rem; color: var(--muted); font-weight: 500; text-underline-offset: .25em; }
+.ext:hover { color: var(--text); }
+.ext svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Trilha 5: sistema financeiro ---------- */
+.promo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin: 1.1rem var(--pad) 1.25rem; border-radius: 28px; background: var(--accent); color: var(--ground); overflow: hidden; }
+.promo-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.promo h3 { font: 700 clamp(1.3rem, 2.6vw, 2.25rem)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.promo p { max-width: 34rem; font-size: 1.0625rem; font-weight: 500; }
+.promo img { width: 100%; height: 100%; object-fit: cover; }
+.btn-dark { background: var(--ground); color: var(--text); text-decoration: none; }
+.btn-dark:hover { background: var(--surface); }
+.promo .promo-soon { padding: .55rem 1.25rem; border: 2px solid currentColor; border-radius: 99px; font-weight: 700; }
 
 /* ---------- Tablet em pé e celular: imagem em cima, texto embaixo ---------- */
 @media (max-width: 900px) {
@@ -183,13 +189,15 @@ svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
   .nav { flex-wrap: wrap; align-content: center; gap: 0 1rem; }
   .nav-links { order: 3; flex-basis: 100%; gap: 1.5rem; }
   .nav-links a { padding: .5rem 0; }
-  .search.open input { width: calc(100vw - 2 * var(--pad) - 9.5rem); }
+  .search.open input { width: calc(100vw - 2 * var(--pad) - 13.5rem); }
   .nav { background: linear-gradient(rgb(31 8 18 / .92) 45%, rgb(31 8 18 / 0)); }
   .nav-links a::after { bottom: .15rem; }
   .hero { min-height: clamp(680px, 96svh, 860px); padding-bottom: 4rem; }
   .rows { margin-top: -1.75rem; }
   .track > li { flex-basis: 70vw; }
   .hero .btn, .modal .btn { flex: 1 1 100%; }
+  .promo { grid-template-columns: minmax(0, 1fr); }
+  .promo img { height: 180px; order: -1; }
   .modal { width: 100%; max-height: 100dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
   .big-play { width: 68px; height: 68px; }
 }
